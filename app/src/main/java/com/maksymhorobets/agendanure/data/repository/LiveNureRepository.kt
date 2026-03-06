@@ -19,7 +19,7 @@ class LiveNureRepository(
     private val cache: CachesManager
 ) : NureRepository {
 
-    private val ttl: Long = (24 * 60 * 60 * 1000).toLong() // 1 day in millis
+    private val ttl: Long = 24L * 60L * 60L * 1000L // 1 day in millis
 
     private val _groups = MutableStateFlow<List<Group>>(emptyList())
     override val groups: StateFlow<List<Group>> = _groups.asStateFlow()
@@ -42,7 +42,15 @@ class LiveNureRepository(
             _groups.value = cached.groups
             return
         }
-        refreshGroups()
+        try {
+            refreshGroups()
+        } catch (e: Exception) {
+            if (cached != null) {
+                _groups.value = cached.groups
+            } else {
+                throw e
+            }
+        }
     }
 
     override suspend fun getEntries(groupIdentifier: Int) {
@@ -57,7 +65,17 @@ class LiveNureRepository(
             return
         }
         
-        refreshEntries(groupIdentifier)
+        try {
+            refreshEntries(groupIdentifier)
+        } catch (e: Exception) {
+            if (cached != null) {
+                _schedules.value = _schedules.value.toMutableMap().apply { put(groupIdentifier, cached) }
+            } else if (inMemory != null) {
+                // Keep in memory
+            } else {
+                throw e
+            }
+        }
     }
 
     override suspend fun forceRefreshEntries(groupIdentifier: Int) {

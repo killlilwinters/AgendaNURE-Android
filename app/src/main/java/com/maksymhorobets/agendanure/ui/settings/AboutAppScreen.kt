@@ -73,8 +73,6 @@ fun AboutAppScreen(navController: NavController) {
                     Spacer(modifier = Modifier.height(16.dp))
                     
                     DeveloperRow(name = "Maksym Horobets", role = "Developer")
-                    Spacer(modifier = Modifier.height(16.dp))
-                    DeveloperRow(name = "Heorhii Kyrylenko", role = "Publisher")
                 }
             }
 
@@ -109,7 +107,7 @@ fun AboutAppScreen(navController: NavController) {
                         Icon(imageVector = Icons.Default.Person, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
                     },
                     modifier = Modifier.clickable {
-                        val intent = Intent(Intent.ACTION_VIEW, Uri.parse("https://play.google.com/store/apps/developer?id=Mindenit"))
+                        val intent = Intent(Intent.ACTION_VIEW, Uri.parse("https://apps.apple.com/ua/app/agendanure/id6753592840"))
                         context.startActivity(intent)
                     }
                 )
